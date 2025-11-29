@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slahitha's Cooking Bloom</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Changed to Nunito (Clean/Modern) and Dancing Script (Elegant Script) --><style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300..800&family=Dancing+Script:wght@400..700&display=swap');
+        
+        /* --- Dark Chocolate & Strawberry Theme --- */
+        :root {
+            --bg-dark: #2b2129;       /* Dark Chocolate */
+            --bg-card: rgba(255, 255, 255, 0.05); /* Glass effect */
+            --text-main: #fff0f5;     /* Lavender Blush */
+            --text-muted: #d8b4c2;    /* Muted Pinkish Grey */
+            --accent-pink: #ff9ebb;   /* Strawberry Milk Pink */
+            --accent-glow: rgba(255, 158, 187, 0.3);
+            --border-color: rgba(255, 158, 187, 0.2);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif; /* Changed Font: Cleaner, modern sans-serif */
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            /* Background Image with Dark Overlay - Increased opacity for readability */
+            background-image: 
+                linear-gradient(rgba(43, 33, 41, 0.94), rgba(43, 33, 41, 0.97)), /* Dark overlay - increased opacity */
+                url('https://images.unsplash.com/photo-1551024340-9a4d8c7c9f1a?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Cute desserts image */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Cute Floating Background Elements */
+        .floating-icon {
+            position: fixed;
+            font-size: 3rem;
+            opacity: 0.15;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 5px var(--accent-pink));
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Glassmorphism Card Style */
+        .recipe-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px; /* Extra rounded for cuteness */
+            transition: all 0.3s ease;
+        }
+
+        .recipe-card:hover {
+            border-color: var(--accent-pink);
+            box-shadow: 0 8px 32px var(--accent-glow);
+            transform: translateY(-4px);
+        }
+        
+        .recipe-title-bar {
+            border-radius: 24px;
+            transition: background 0.3s;
+        }
+        .recipe-title-bar:hover {
+            background: rgba(255, 158, 187, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-pink);
+            border-radius: 5px;
+            border: 2px solid var(--bg-dark);
+        }
+
+        /* Typography Override */
+        h1 {
+            font-family: 'Dancing Script', cursive; /* Changed Font: Elegant script */
+        }
+        h2, h3 {
+            font-family: 'Nunito', sans-serif; /* Changed Font */
+            font-weight: 700;
+        }
+
+        /* Input Styling */
+        input, select, textarea {
+            background: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid var(--border-color) !important;
+            color: var(--text-main) !important;
+            border-radius: 12px !important;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-pink) !important;
+            box-shadow: 0 0 0 3px var(--accent-glow) !important;
+        }
+
+        /* Buttons */
+        .cute-btn {
+            background-color: var(--accent-pink);
+            color: #2b2129;
+            font-weight: 800;
+            border-radius: 50px; /* Pill shape */
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cute-btn:hover {
+            background-color: #ffc2d6;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        
+        /* AI Button Colors */
+        .ai-btn[data-action="summarize"] { background-color: #3b2d36; border-color: #ff9ebb; color: #ff9ebb; }
+        .ai-btn[data-action="summarize"]:hover { background-color: #ff9ebb; color: #2b2129; }
+        
+        .ai-btn[data-action="convert"] {
+            background-color: #4CAF50; /* Green */
+            border-color: #66BB6A;
+            color: white;
+        }
+        .ai-btn[data-action="adapt"] {
+            background-color: #9C27B0; /* Purple */
+            border-color: #BA68C8;
+            color: white;
+        }
+        
+        .ai-btn[data-action="summarize_instructions"] {
+            background-color: #FF5722; /* Deep Orange for instructions */
+            border-color: #FF8A65;
+            color: white;
+        }
+        
+        /* Delete Button - Standardized Red Style */
+        .btn-delete {
+            background-color: #ef4444; /* Red-500 */
+            border-color: #f87171;
+            color: white;
+        }
+        .btn-delete:hover {
+            background-color: #dc2626; /* Red-600 */
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+        }
+
+        .rotate-90 { transform: rotate(90deg); }
+        
+        /* Grid Layout Logic */
+        #main-content-grid.admin-mode {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            #main-content-grid.admin-mode {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8">
+
+    <!-- Decorative Floating Dessert Icons --><div class="floating-icon" style="top: 10%; left: 5%;">🥄</div>
+    <div class="floating-icon" style="top: 20%; right: 10%; animation-delay: 1s;">🍴</div>
+    <div class="floating-icon" style="bottom: 15%; left: 15%; animation-delay: 2s;">🌶️</div>
+    <div class="floating-icon" style="bottom: 30%; right: 5%; animation-delay: 3s;">🥕</div>
+    <div class="floating-icon" style="top: 50%; left: 80%; animation-delay: 1.5s;">🥨</div>
+    <div class="floating-icon" style="top: 80%; left: 50%; animation-delay: 0.5s;">🍜</div>
+
+    <!-- Main Application Container --><div class="max-w-6xl mx-auto relative z-10">
+        
+        <!-- Header --><header class="text-center mb-10 p-8 recipe-card relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500"></div>
+            <h1 class="text-5xl sm:text-7xl text-[#ff9ebb] mb-2 drop-shadow-md">
+                Slahitha's Cooking Bloom
+            </h1>
+            <p class="text-xl text-[#d8b4c2] font-semibold tracking-wide">
+                ✨ Whisking up magic & sweet memories ✨
+            </p>
+        </header>
+
+        <!-- User/Auth Info & Admin Toggle --><div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
+            <div id="auth-status" class="text-center text-xs py-2 px-4 recipe-card w-full sm:w-auto text-[#d8b4c2]">
+                <p>Connecting to kitchen...</p>
+            </div>
+
+            <!-- Admin Toggle Button --><button id="admin-toggle-btn" class="hidden py-3 px-6 cute-btn shadow-lg">
+                Toggle Chef Mode 👩‍🍳
+            </button>
+        </div>
+        
+        <!-- Main Content Grid --><div id="main-content-grid">
+            
+            <!-- Recipe Input Form --><div class="recipe-card p-8 mb-10 hidden" id="recipe-add-form-container">
+                <h2 class="text-3xl text-[#ff9ebb] border-b border-[rgba(255,158,187,0.3)] pb-4 mb-6 flex items-center gap-2">
+                    <span>📝</span> Add a New Bloom
+                </h2>
+                <form id="recipe-form" class="space-y-5">
+                    
+                    <!-- Title --><div>
+                        <label for="title" class="block text-sm font-bold text-[#ff9ebb] mb-2 pl-1">Recipe Title</label>
+                        <input type="text" id="title" required placeholder="e.g. Fluffy Strawberry Pancakes 🥞" class="w-full p-4">
+                    </div>
+                    
+                    <!-- Category --><div>
+                        <label for="category" class="block text-sm font-bold text-[#ff9ebb] mb-2 pl-1">Category</label>
+                        <select id="category" required class="w-full p-4 appearance-none">
+                            <option value="" disabled selected>Pick a section...</option>
+                            <option value="dessert">🍰 Dessert & Sweets</option>
+                            <option value="main_course">🍲 Main Course</option>
+                            <option value="appetizer">🍤 Appetizer</option>
+                        </select>
+                    </div>
+
+                    <!-- Prep Time & Servings --><div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="prepTime" class="block text-sm font-bold text-[#ff9ebb] mb-2 pl-1">Prep Time</label>
+                            <input type="text" id="prepTime" placeholder="e.g. 30 mins" class="w-full p-4">
+                        </div>
+                        <div>
+                            <label for="servings" class="block text-sm font-bold text-[#ff9ebb] mb-2 pl-1">Servings</label>
+                            <input type="text" id="servings" placeholder="e.g. 2 people" class="w-full p-4">
+                        </div>
+                    </div>
+
+                    <!-- Ingredients --><div>
+                        <label for="ingredients" class="block text-sm font-bold text-[#ff9ebb] mb-2 pl-1">Ingredients (one per line)</label>
+                        <textarea id="ingredients" rows="4" required placeholder="1 cup flour&#10;2 eggs&#10;1/2 cup milk..." class="w-full p-4"></textarea>
+                    </div>
+                    
+                    <!-- Instructions --><div>
+                        <label for="instructions" class="block text-sm font-bold text-[#ff9ebb] mb-2 pl-1">Instructions</label>
+                        <textarea id="instructions" rows="6" required placeholder="Step 1: Mix dry ingredients..." class="w-full p-4"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 cute-btn text-lg shadow-xl">
+                        Plant this Recipe 🌱
+                    </button>
+                </form>
+            </div>
+
+            <!-- Recipes Display Section --><div id="recipes-main-display">
+                <div class="flex items-center gap-3 mb-8 justify-center md:justify-start">
+                    <h2 class="text-4xl text-[#ff9ebb]">The Garden Menu</h2>
+                    <span class="text-3xl">🌸</span>
+                </div>
+                
+                <p id="loading-message" class="text-center text-lg text-[#d8b4c2] italic animate-pulse">Peeking into the oven...</p>
+                <div id="demo-mode-banner" class="hidden text-center p-4 mb-6 rounded-xl bg-orange-500/20 border border-orange-500 text-orange-200">
+                    ⚠️ Demo Mode: Database not connected. Changes won't save.
+                </div>
+                
+                <div id="no-recipes-message" class="text-center p-12 hidden recipe-card flex flex-col items-center">
+                    <span class="text-6xl mb-4">🥣</span>
+                    <p class="text-xl text-[#d8b4c2]">The kitchen is quiet. Time to cook something up!</p>
+                </div>
+
+                <!-- Sections -->
+                <div id="dessert-section" class="space-y-6 mb-12 hidden"></div>
+                <div id="main-course-section" class="space-y-6 mb-12 hidden"></div>
+                <div id="appetizer-section" class="space-y-6 mb-12 hidden"></div>
+            </div>
+
+        </div> 
+    </div>
+
+    <!-- Modal --><div id="modal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center p-4 z-50 backdrop-blur-sm">
+        <div id="modal-content-container" class="recipe-card p-8 max-w-sm w-full border border-pink-500/50 relative">
+            <h3 id="modal-title" class="text-2xl font-bold mb-4 text-[#ff9ebb]">Message</h3>
+            <div id="modal-body-wrapper" class="text-[#fff0f5] mb-6 whitespace-pre-wrap leading-relaxed">
+                <p id="modal-body"></p>
+                <div id="modal-custom-actions" class="mt-4 flex justify-end space-x-3 hidden">
+                    <!-- Custom buttons injected here -->
+                </div>
+            </div>
+            
+            <button id="modal-close" class="w-full py-3 cute-btn">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Scripts --><script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, getDocs, where, deleteDoc, doc, limit } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // --- Gemini API Configuration ---
+        const apiKey = ""; 
+        const apiUrlBase = "https://generativelanguage.googleapis.com/v1beta/models/";
+        const modelName = "gemini-2.5-flash-preview-09-2025";
+
+        // Environment Globals
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let firebaseConfig = {};
+        try {
+            firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        } catch (e) {
+            console.warn("Could not parse firebase config, falling back to empty.");
+        }
+        
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        // Initialization
+        let app, db, auth, currentUserId;
+        let isAuthReady = false;
+        let globalRecipes = [];
+        
+        const formContainer = document.getElementById('recipe-add-form-container');
+        const adminToggleBtn = document.getElementById('admin-toggle-btn');
+        const loadingMessage = document.getElementById('loading-message');
+        const noRecipesMessage = document.getElementById('no-recipes-message');
+        const mainContentGrid = document.getElementById('main-content-grid');
+        const modal = document.getElementById('modal');
+        const modalBody = document.getElementById('modal-body');
+        const modalTitle = document.getElementById('modal-title');
+        const modalCloseBtn = document.getElementById('modal-close');
+        const modalCustomActions = document.getElementById('modal-custom-actions');
+        const demoModeBanner = document.getElementById('demo-mode-banner');
+
+        const sections = {
+            main_course: document.getElementById('main-course-section'),
+            appetizer: document.getElementById('appetizer-section'),
+            dessert: document.getElementById('dessert-section')
+        };
+
+        // --- Recipe Data (Initial List) ---
+        const initialRecipes = [
+            {
+                id: 'demo-1',
+                title: "Single-Serve Baileys Choco Lava Cake (Eggless)",
+                category: "dessert",
+                prepTime: "12 mins",
+                servings: "1",
+                ingredients: "All-purpose flour – 4 tbsp\nCocoa powder – 2 tbsp\nSugar – 3 tbsp\nMilk – 3 tbsp\nBaileys Irish Cream – 2 tbsp\nMelted butter – 1 tbsp\nBaking powder – ¼ tsp\nSalt – a pinch\nDark chocolate – 1 square",
+                instructions: "In a small bowl, sift flour, cocoa powder, baking powder, and salt. Sifting keeps the cake soft and airy.\nAdd sugar and give a light mix.\nPour in milk, melted butter, and Baileys. Whisk gently until the batter becomes smooth and glossy.\nGrease a small ramekin or oven-safe mug with butter.\nPour the batter in, filling up to ¾th of the ramekin.\nPush a piece of dark chocolate into the center — this creates the molten lava.\nBake at 180°C for 10–12 minutes. The top should look set while the center remains soft.\nServe warm and enjoy the gooey Baileys lava flowing out.",
+            },
+            {
+                id: 'demo-2',
+                title: "Vanilla Strawberry & Cream 2-Layer Cake with Strawberry Compote",
+                category: "dessert",
+                prepTime: "40 mins",
+                servings: "4",
+                ingredients: "Cake Layers:\nAll-purpose flour – 1 cup\nSugar – ½ cup\nMilk – ½ cup\nOil – ¼ cup\nVanilla – 1 tsp\nBaking powder – 1 tsp\nBaking soda – ¼ tsp\nVinegar – 1 tsp\nStrawberry Compote:\nStrawberries (chopped) – 1 cup\nSugar – 2 tbsp\nLemon juice – 1 tsp\nCream Frosting:\nWhipping cream – 1 cup\nPowdered sugar – 2 tbsp\nVanilla – ½ tsp",
+                instructions: "Whisk flour, sugar, baking powder, and baking soda in a mixing bowl.\nIn a separate bowl, combine milk, oil, vanilla, and vinegar.\nPour the wet ingredients into the dry mixture and whisk until smooth.\nDivide into two greased 5–6 inch tins.\nBake at 170°C for 18–20 minutes. Cool completely.\nFor compote, cook strawberries, sugar, and lemon juice over medium heat until they soften and release syrup. Cool it.\nWhip cold cream with sugar and vanilla until fluffy and stiff.\nPlace the first cake layer on your stand. Add a thick layer of cream and spoon over the strawberry compote.\nPlace the second layer and apply cream around the cake for a soft rustic aesthetic.\nTop with more strawberry compote and fresh slices. Chill before slicing.",
+            },
+            {
+                id: 'demo-3',
+                title: "Homemade Pizza From Scratch",
+                category: "main_course",
+                prepTime: "1 hr 20 mins",
+                servings: "2",
+                ingredients: "Dough:\nAll-purpose flour – 1½ cups\nWarm water – ½ cup\nSugar – ½ tsp\nYeast – ½ tsp\nSalt – ½ tsp\nOlive oil – 1 tbsp\nSauce:\nGarlic (minced) – 1 tsp\nTomato puree – 3 tbsp\nOregano – ½ tsp\nSalt – pinch\nSugar – pinch",
+                instructions: "In warm water, dissolve sugar and sprinkle yeast. Let it sit until frothy (5 minutes).\nAdd flour, salt, and olive oil. Mix into a rough dough.\nKnead for 8–10 minutes until smooth and elastic.\nRest covered for 1 hour or until doubled.\nFor the sauce, sauté garlic, add tomato puree, oregano, salt, and sugar, and simmer 5 minutes.\nPunch down dough, shape into a pizza base stretching outward from the center.\nSpread sauce, add cheese and toppings.\nBake at 240°C for 10–12 minutes until the crust crisps and the cheese melts.\nServe hot.",
+            },
+            {
+                id: 'demo-4',
+                title: "Tteokbokki From Scratch",
+                category: "main_course",
+                prepTime: "30 mins",
+                servings: "2",
+                ingredients: "Rice Cakes:\nRice flour – 1 cup\nHot water – ¼ cup\nSalt – ¼ tsp\nSauce:\nSoy sauce – 1 tbsp\nChili flakes – 1 tsp\nSugar – 1 tsp\nKetchup – 1 tsp\nGarlic (minced) – 1\nWater – ½ cup",
+                instructions: "Mix rice flour and salt. Add hot water gradually and mix with a spoon.\nOnce warm, knead to a smooth dough.\nRoll into long logs and cut into small pieces.\nSteam for 15 minutes until they turn firm and chewy.\nFor sauce, heat soy sauce, chili flakes, sugar, ketchup, garlic, and water.\nAdd the rice cakes and simmer for 8–10 minutes until thick and glossy.\nGarnish with spring onion and sesame seeds.",
+            },
+            {
+                id: 'demo-5',
+                title: "Italian Cheese Arancini",
+                category: "appetizer",
+                prepTime: "45 mins",
+                servings: "8 balls",
+                ingredients: "Cooked rice – 1½ cups\nMozzarella cubes – 8 small\nBreadcrumbs – ½ cup\nCornflour – 2 tbsp\nCream cheese or grated cheese – ¼ cup\nSalt – ½ tsp\nPepper – ½ tsp\nMixed Italian herbs – ½ tsp\nWater – as needed\nOil – for frying",
+                instructions: "In a bowl, mix cooked rice, cream cheese, salt, pepper, and herbs. Mash lightly to make it sticky.\nDivide into 8 portions.\nFlatten each portion on your palm and place a mozzarella cube inside.\nClose gently and roll into a smooth ball.\nMake slurry by mixing cornflour with water.\nDip each ball into the slurry and then roll in breadcrumbs.\nChill for 10 minutes for better shape.\nDeep fry on medium flame until golden and crispy.\nServe hot with marinara sauce.",
+            },
+            {
+                id: 'demo-6',
+                title: "Nutella Bomboloni",
+                category: "dessert",
+                prepTime: "2 hrs",
+                servings: "8 donuts",
+                ingredients: "All-purpose flour – 1½ cups\nSugar – 2 tbsp\nYeast – 1 tsp\nMilk (warm) – ½ cup\nButter – 2 tbsp\nSalt – ¼ tsp\nNutella – as needed\nOil – for frying",
+                instructions: "Mix warm milk, sugar, and yeast. Let it bloom for 5 minutes.\nAdd flour, salt, and butter. Knead until soft and smooth.\nCover and let rise for 1 hour.\nRoll dough to medium thickness and cut circles.\nPlace on a tray, cover, and rest 20 minutes.\nFry on low–medium heat until golden and soft.\nDust with sugar.\nFill a piping bag with Nutella and pipe into the center of each donut.",
+            },
+            {
+                id: 'demo-7',
+                title: "White Sauce Pasta",
+                category: "main_course",
+                prepTime: "25 mins",
+                servings: "2",
+                ingredients: "Pasta – 1 cup\nButter – 1 tbsp\nFlour – 1 tbsp\nMilk – 1 cup\nCheese – ¼ cup\nSalt – to taste\nPepper – ½ tsp\nItalian herbs – ½ tsp\nGarlic (minced) – 1 tsp",
+                instructions: "Boil pasta until al dente. Reserve a little pasta water.\nMelt butter in a pan. Add garlic and sauté lightly.\nAdd flour and cook for 1 minute until the raw smell goes.\nSlowly pour milk while whisking to avoid lumps.\nCook until thick and creamy.\nAdd cheese, salt, pepper, and herbs.\nToss in the cooked pasta. Add a splash of pasta water if needed for silkiness.\nServe hot with chili flakes.",
+            },
+            {
+                id: 'demo-8',
+                title: "Cherry Cheesecake with Cherry Compote",
+                category: "dessert",
+                prepTime: "1 hr",
+                servings: "4",
+                ingredients: "Crust:\nCrushed biscuits – 1 cup\nMelted butter – 3 tbsp\nCheesecake Filling:\nCream cheese – 1 cup\nSugar – ¼ cup\nVanilla – 1 tsp\nCream – ¼ cup\nLemon juice – 1 tsp\nCherry Compote:\nCherries – 1 cup\nSugar – 2 tbsp\nLemon juice – 1 tsp",
+                instructions: "Mix the crushed biscuits with melted butter. Press firmly into a tin and chill.\nBeat cream cheese and sugar until smooth.\nAdd cream, vanilla, and lemon juice, and whip until creamy.\nPour over the crust and level the top. Chill 4 hours.\nFor compote, cook cherries, sugar, and lemon juice until glossy and slightly thick.\nLet cool completely.\nPour over chilled cheesecake and slice.",
+            },
+            {
+                id: 'demo-9',
+                title: "Brown Butter Brownies",
+                category: "dessert",
+                prepTime: "35 mins",
+                servings: "4",
+                ingredients: "Butter – ½ cup\nSugar – ½ cup\nBrown sugar – ¼ cup\nCocoa powder – ¼ cup\nFlour – ½ cup\nMilk – 2 tbsp\nSalt – pinch\nChocolate chunks – ¼ cup",
+                instructions: "Heat butter in a pan until it turns nutty brown and fragrant. Cool slightly.\nAdd sugars and whisk until combined.\nAdd cocoa powder, milk, and salt.\nFold in flour gently—don’t overmix.\nStir in chocolate chunks.\nSpread batter in a lined tin.\nBake at 170°C for 18–22 minutes until fudgy.\nCool before slicing for clean edges.",
+            },
+            {
+                id: 'demo-10',
+                title: "Tiramisu (Eggless)",
+                category: "dessert",
+                prepTime: "20 mins",
+                servings: "4",
+                ingredients: "Cream cheese – 1 cup\nWhipping cream – 1 cup\nPowdered sugar – 3 tbsp\nVanilla – 1 tsp\nCoffee (strong, cooled) – ½ cup\nSugar – 1 tbsp\nLadyfingers or sponge strips",
+                instructions: "Beat cream cheese, vanilla, and sugar until smooth.\nWhip cream separately until stiff.\nFold both together into a fluffy filling.\nMix coffee and sugar in a bowl.\nDip each ladyfinger quickly into coffee—don’t soak.\nLayer soaked biscuits in a dish, followed by cream.\nRepeat to form 2–3 layers.\nDust generously with cocoa powder.\nChill at least 4 hours.",
+            },
+            {
+                id: 'demo-11',
+                title: "Heart-Shaped Churros",
+                category: "appetizer",
+                prepTime: "25 mins",
+                servings: "8–10 hearts",
+                ingredients: "Water – 1 cup\nButter – 2 tbsp\nSugar – 1 tbsp\nSalt – pinch\nFlour – 1 cup\nOil – for frying\nCinnamon sugar – for coating",
+                instructions: "Heat water, butter, sugar, and salt in a pan.\nOnce boiling, add flour all at once and mix quickly until a dough forms.\nTransfer to a piping bag with a star nozzle.\nPipe heart shapes onto parchment.\nFry on medium heat until golden and crisp.\nToss in cinnamon sugar while warm.\nServe with chocolate sauce.",
+            },
+            {
+                id: 'demo-12',
+                title: "Coconut Panna Cotta with Mango",
+                category: "dessert",
+                prepTime: "20 mins",
+                servings: "3",
+                ingredients: "Coconut milk – 1 cup\nCream – ½ cup\nSugar – 3 tbsp\nVanilla – ½ tsp\nGelatin or agar – 1 tsp\nWater – 2 tbsp\nFresh mango puree – ½ cup",
+                instructions: "Mix gelatin/agar in water and let bloom for 5 minutes.\nHeat coconut milk, cream, sugar, and vanilla until warm—don’t boil.\nAdd the bloomed gelatin and whisk until fully dissolved.\nPour into glasses and refrigerate 3–4 hours until set.\nTop with chilled mango puree and fresh cubes.",
+            }
+        ];
+
+        // --- Logic to Handle Missing Config ---
+        if (firebaseConfig && Object.keys(firebaseConfig).length > 0) {
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+            } catch (err) {
+                console.warn("Firebase Init Error:", err);
+                enterDemoMode();
+            }
+        } else {
+            enterDemoMode();
+        }
+
+        function enterDemoMode() {
+            loadingMessage.classList.add('hidden');
+            demoModeBanner.classList.remove('hidden');
+            document.getElementById('auth-status').innerHTML = `<p>⚠️ Demo Mode</p>`;
+            // Mock user
+            currentUserId = 'demo-user';
+            isAuthReady = true;
+            adminToggleBtn.classList.remove('hidden');
+            
+            // Render static data
+            renderRecipes(initialRecipes);
+        }
+
+        // --- Auth ---
+        if (auth) {
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) {
+                    try {
+                        initialAuthToken ? await signInWithCustomToken(auth, initialAuthToken) : await signInAnonymously(auth);
+                    } catch (e) { console.error("Auth failed", e); }
+                }
+                currentUserId = auth.currentUser?.uid;
+                if (currentUserId) {
+                    isAuthReady = true;
+                    document.getElementById('auth-status').innerHTML = `Chef ID: <span class="font-mono text-[#ff9ebb]">${currentUserId.slice(0,5)}...</span>`;
+                    adminToggleBtn.classList.remove('hidden');
+                    
+                    // Auto-add recipes here after authentication is complete
+                    await autoAddRecipes(currentUserId);
+                    
+                    setupRecipeListener();
+                }
+            });
+        }
+
+        // --- Logic ---
+        adminToggleBtn.addEventListener('click', () => {
+            formContainer.classList.toggle('hidden');
+            mainContentGrid.classList.toggle('admin-mode');
+            adminToggleBtn.textContent = formContainer.classList.contains('hidden') ? 'Toggle Chef Mode 👩‍🍳' : 'Back to Menu 📖';
+        });
+
+        function getRecipesRef() {
+            return db ? collection(db, `artifacts/${appId}/public/data/recipes`) : null;
+        }
+
+        function renderHeader(title, icon) {
+            return `<div class="flex items-center gap-3 border-b border-[rgba(255,158,187,0.2)] pb-2 mb-4">
+                        <span class="text-3xl filter drop-shadow-lg">${icon}</span>
+                        <h3 class="text-2xl font-bold text-[#ff9ebb]">${title}</h3>
+                    </div>`;
+        }
+        
+        // Unified Render Function
+        function renderRecipes(recipes) {
+            // Reset
+            Object.values(sections).forEach(el => { el.innerHTML = ''; el.classList.add('hidden'); });
+            globalRecipes = [];
+            
+            const buckets = { 
+                main_course: [], 
+                appetizer: [], 
+                dessert: [] 
+            };
+
+            recipes.forEach(r => {
+                let cat = r.category || 'main_course';
+                if (cat === 'slahitha_favourites') cat = 'dessert'; // Migration fix
+                if (buckets[cat]) buckets[cat].push(r);
+                globalRecipes.push(r);
+            });
+
+            if (globalRecipes.length === 0) {
+                noRecipesMessage.classList.remove('hidden');
+            } else {
+                noRecipesMessage.classList.add('hidden');
+                
+                if (buckets.dessert.length) {
+                    sections.dessert.classList.remove('hidden');
+                    sections.dessert.innerHTML = renderHeader('Sweet Treats & Desserts', '🍰');
+                    buckets.dessert.forEach(r => sections.dessert.appendChild(createCard(r)));
+                }
+                if (buckets.main_course.length) {
+                    sections.main_course.classList.remove('hidden');
+                    sections.main_course.innerHTML = renderHeader('Hearty Mains', '🍲');
+                    buckets.main_course.forEach(r => sections.main_course.appendChild(createCard(r)));
+                }
+                if (buckets.appetizer.length) {
+                    sections.appetizer.classList.remove('hidden');
+                    sections.appetizer.innerHTML = renderHeader('Little Bites', '🍤');
+                    buckets.appetizer.forEach(r => sections.appetizer.appendChild(createCard(r)));
+                }
+            }
+        }
+
+        function setupRecipeListener() {
+            const recipesRef = getRecipesRef();
+            if (!recipesRef) return;
+            
+            const q = query(recipesRef);
+            onSnapshot(q, (snapshot) => {
+                loadingMessage.classList.add('hidden');
+                const recipes = [];
+                snapshot.forEach(doc => {
+                    recipes.push({ id: doc.id, ...doc.data() });
+                });
+                renderRecipes(recipes);
+            }, (error) => {
+                console.error("Firestore Recipe Loading Error:", error);
+                // Fallback to demo mode on error
+                enterDemoMode();
+            });
+        }
+
+        function createCard(recipe) {
+            const cardId = `recipe-${recipe.id}`;
+            const ingredientsHTML = (recipe.ingredients || '').split('\n').filter(x=>x.trim()).map(i => `<li class="ml-4 list-disc marker:text-[#ff9ebb]">${i}</li>`).join('');
+            
+            const div = document.createElement('div');
+            div.className = 'recipe-card overflow-hidden';
+            div.innerHTML = `
+                <div class="recipe-title-bar p-5 cursor-pointer flex justify-between items-center" id="toggle-${cardId}">
+                    <h3 class="text-xl text-[#fff0f5]">${recipe.title}</h3>
+                    <div class="w-8 h-8 rounded-full bg-[#ff9ebb]/20 flex items-center justify-center">
+                        <svg id="arrow-${cardId}" class="w-5 h-5 text-[#ff9ebb] transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
+                <div id="${cardId}" class="hidden p-5 pt-0 border-t border-[rgba(255,158,187,0.1)]">
+                    <div class="py-4 flex flex-wrap gap-3">
+                        <button data-id="${recipe.id}" data-action="summarize" class="ai-btn text-xs font-bold py-2 px-3 rounded-lg bg-[#3b2d36] text-[#ff9ebb] border border-[#ff9ebb] hover:bg-[#ff9ebb] hover:text-[#2b2129] transition">✨ Flavor Summary</button>
+                        <button data-id="${recipe.id}" data-action="convert" class="ai-btn text-xs font-bold py-2 px-3 rounded-lg bg-[#4CAF50] hover:bg-[#66BB6A] transition">📏 Metric Conversion ✨</button>
+                        <button data-id="${recipe.id}" data-action="adapt" class="ai-btn text-xs font-bold py-2 px-3 rounded-lg bg-[#9C27B0] hover:bg-[#BA68C8] transition">🌱 Make Vegan ✨</button>
+                        <button data-id="${recipe.id}" data-action="summarize_instructions" class="ai-btn text-xs font-bold py-2 px-3 rounded-lg bg-[#FF5722] hover:bg-[#FF8A65] transition">📋 Quick Steps Summary ✨</button>
+                        
+                        <button data-id="${recipe.id}" data-action="delete"
+                                class="ai-btn btn-delete text-xs font-bold py-2 px-3 rounded-lg transition flex items-center gap-1">
+                            <span>🗑️</span> Delete
+                        </button>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6 text-sm text-[#fff0f5] leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-[#ff9ebb] mb-2 uppercase tracking-wider text-xs">Ingredients</h4>
+                            <ul class="space-y-1 opacity-90">${ingredientsHTML}</ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#ff9ebb] mb-2 uppercase tracking-wider text-xs">Instructions</h4>
+                            <p class="whitespace-pre-wrap opacity-90">${recipe.instructions}</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-[rgba(255,158,187,0.1)] flex gap-6 text-xs text-[#d8b4c2] font-bold">
+                        ${recipe.prepTime ? `<span>⏱️ ${recipe.prepTime}</span>` : ''}
+                        ${recipe.servings ? `<span>🍽️ ${recipe.servings}</span>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            div.querySelector(`#toggle-${cardId}`).addEventListener('click', () => {
+                const content = document.getElementById(cardId);
+                const arrow = document.getElementById(`arrow-${cardId}`);
+                content.classList.toggle('hidden');
+                content.classList.contains('hidden') ? arrow.classList.remove('rotate-90') : arrow.classList.add('rotate-90');
+            });
+            return div;
+        }
+
+        // Form Submit
+        document.getElementById('recipe-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!db) return showMessage("Demo Mode", "Adding recipes is disabled in Demo Mode because the database is not connected.");
+            if (!isAuthReady) return showMessage("Wait a sec!", "Still logging you in...");
+            
+            const data = {
+                title: document.getElementById('title').value,
+                category: document.getElementById('category').value,
+                prepTime: document.getElementById('prepTime').value,
+                servings: document.getElementById('servings').value,
+                ingredients: document.getElementById('ingredients').value,
+                instructions: document.getElementById('instructions').value,
+                createdAt: new Date().toISOString(),
+                authorId: currentUserId
+            };
+
+            try {
+                await addDoc(getRecipesRef(), data);
+                showMessage("Yum! 🧁", `"${data.title}" added to your recipe book!`);
+                document.getElementById('recipe-form').reset();
+            } catch (err) {
+                showMessage("Oh no!", err.message);
+            }
+        });
+        
+        async function autoAddRecipes(userId) {
+            if (!db) return;
+            const recipesRef = getRecipesRef();
+            
+            const qCheck = query(recipesRef, where("title", "==", "Single-Serve Baileys Choco Lava Cake (Eggless)"), limit(1));
+            const snapshotCheck = await getDocs(qCheck);
+            
+            if (!snapshotCheck.empty) return;
+
+            // Remove hardcoded "recipes" array used for demo, use "initialRecipes" from demo logic
+            const recipesToAdd = initialRecipes.map(({id, ...rest}) => rest); // remove id
+
+            const titlesToDelete = recipesToAdd.map(r => r.title);
+            const cleanupQuery = query(recipesRef, where("title", "in", titlesToDelete));
+            const cleanupSnapshot = await getDocs(cleanupQuery);
+            const deletePromises = [];
+            cleanupSnapshot.forEach(doc => deletePromises.push(deleteDoc(doc.ref)));
+            if (deletePromises.length > 0) await Promise.all(deletePromises);
+
+            const promises = recipesToAdd.map(recipe => {
+                return addDoc(recipesRef, {
+                    ...recipe,
+                    createdAt: new Date().toISOString(),
+                    authorId: userId
+                });
+            });
+
+            await Promise.all(promises);
+        }
+
+        async function deleteRecipeFromFirestore(recipeId, recipeTitle) {
+            if (!db) return showMessage("Demo Mode", "Deleting recipes is disabled in Demo Mode.");
+            if (!isAuthReady) return showMessage("Error", "Authentication not ready.");
+            
+            const recipesRef = getRecipesRef();
+            const docRef = doc(recipesRef, recipeId);
+            
+            try {
+                await deleteDoc(docRef);
+                showMessage("Deleted! 🗑️", `Recipe "${recipeTitle}" has been successfully removed.`);
+            } catch (error) {
+                console.error("Deletion failed:", error);
+                showMessage("Deletion Error", `Failed to delete recipe: ${error.message}`);
+            }
+        }
+        
+        // AI Features Dispatcher (and new Delete Handler)
+        document.addEventListener('click', async (e) => {
+            if (e.target.closest('.ai-btn')) {
+                const btn = e.target.closest('.ai-btn'); // Handle clicks on icon inside button
+                const recipeId = btn.dataset.id;
+                const action = btn.dataset.action;
+                const r = globalRecipes.find(x => x.id === recipeId);
+                if (!r) return;
+                
+                const originalText = btn.textContent;
+                
+                if (action === 'delete') {
+                    modalCustomActions.innerHTML = `
+                        <button id="confirm-delete-btn" class="py-2 px-4 rounded-lg font-bold transition bg-red-600 hover:bg-red-700 text-white shadow-lg">Yes, Delete</button>
+                        <button id="cancel-delete-btn" class="py-2 px-4 rounded-lg font-bold transition bg-gray-600 hover:bg-gray-700 text-white shadow-lg">Cancel</button>
+                    `;
+                    showMessage("Confirm Deletion", `Are you sure you want to permanently delete "${r.title}"? This action cannot be undone.`, true);
+
+                    document.getElementById('confirm-delete-btn').onclick = async () => {
+                        modal.classList.add('hidden');
+                        await deleteRecipeFromFirestore(r.id, r.title);
+                    };
+                    
+                    document.getElementById('cancel-delete-btn').onclick = () => {
+                        modal.classList.add('hidden');
+                    };
+                    return;
+                }
+                
+                // --- AI FEATURE HANDLER ---
+                btn.textContent = "Thinking... 🧁";
+                btn.disabled = true;
+
+                try {
+                    let prompt = "";
+                    let systemPrompt = "You are a helpful, cute pastry chef who provides concise, actionable, and friendly culinary advice.";
+                    let title = "";
+
+                    switch (action) {
+                        case 'summarize':
+                            prompt = `Describe the flavor/texture of "${r.title}" in one delicious sentence.`;
+                            title = `Taste Profile: ${r.title}`;
+                            break;
+                        case 'convert':
+                            prompt = `Convert all US standard measurements in the following ingredients list to metric (grams, milliliters, etc.). Show the original next to the new metric value. List them in a clean format: ${r.ingredients}`;
+                            title = `Metric Conversion for ${r.title}`;
+                            systemPrompt = "You are an excellent international chef who provides clear, accurate metric conversions for recipes. Show both the original US measurement and the new metric measurement.";
+                            break;
+                        case 'adapt':
+                            prompt = `Convert the following recipe to be fully vegan. Provide the new ingredient list and the adapted instructions in a clean format:\n\nTitle: ${r.title}\nIngredients: ${r.ingredients}\nInstructions: ${r.instructions}`;
+                            title = `Vegan Adaptation for ${r.title}`;
+                            systemPrompt = "You are an expert vegan chef. You replace non-vegan items with common vegan alternatives (e.g., eggs -> flax eggs, milk -> almond milk, beef -> lentils, butter -> vegan butter, etc.) and adapt instructions accordingly.";
+                            break;
+                        case 'summarize_instructions':
+                            prompt = `Take the following detailed instructions and condense them into a maximum of 5 short, numbered steps. Do not add any extra commentary or introduction. Start directly with step 1. Instructions: ${r.instructions}`;
+                            title = `Quick Summary for ${r.title}`;
+                            systemPrompt = "You are a speed-cooking expert. Your task is to extract the core, actionable steps of a recipe and present them as a clean, numbered list of 5 steps or fewer.";
+                            break;
+                        default:
+                            return;
+                    }
+                    
+                    const response = await fetchGeminiContent(prompt, systemPrompt);
+                    showMessage(title, response);
+
+                } catch (err) {
+                    showMessage("Error", "AI is busy eating cake!");
+                } finally {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
